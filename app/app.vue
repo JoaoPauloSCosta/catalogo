@@ -15,7 +15,7 @@
 
     <footer class="mt-12 border-t border-neutral-800 px-6 py-6 text-xs text-neutral-500">
       <p>Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
-      <p>Dados de disponibilidade fornecidos por JustWatch.</p>
+      <p>Dados de disponibilidade fornecidos por JustWatch. Filmes complementares do IMDb via Cinemeta.</p>
     </footer>
 
     <JanelaDetalhes />

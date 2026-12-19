@@ -1,4 +1,5 @@
 export type Tipo = 'movie' | 'tv'
+export type Origem = 'tmdb' | 'imdb'
 
 export interface Provedor {
   id: number
@@ -7,8 +8,9 @@ export interface Provedor {
 }
 
 export interface Titulo {
-  id: number
+  id: number | string
   tipo: Tipo
+  origem?: Origem
   nome: string
   sinopse: string
   poster: string | null
@@ -31,9 +33,11 @@ export interface Detalhes extends Titulo {
   elenco: Pessoa[]
   trailer: string | null
   linkJustWatch: string | null
+  linkImdb?: string | null
 }
 
 export interface DefFileira {
   id: string
   nome: string
+  generoImdb?: string
 }

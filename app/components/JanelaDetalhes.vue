@@ -130,7 +130,9 @@ const dados = computed(() => {
                 <p class="mb-2 text-neutral-500">Onde assistir:</p>
                 <div class="flex flex-wrap items-center gap-2">
                   <img v-for="p in d.provedores" :key="p.id" :src="p.logo" :alt="p.nome" :title="p.nome" class="size-9 rounded-lg">
-                  <span v-if="!d.provedores.length" class="text-neutral-400">Sem streaming por assinatura no Brasil no momento.</span>
+                  <span v-if="!d.provedores.length" class="text-neutral-400">
+                    {{ d.origem === 'imdb' ? 'Título do catálogo IMDb (sem dados de streaming no Brasil).' : 'Sem streaming por assinatura no Brasil no momento.' }}
+                  </span>
                 </div>
                 <a
                   v-if="d.linkJustWatch"
@@ -139,6 +141,13 @@ const dados = computed(() => {
                   rel="noopener"
                   class="mt-2 inline-block text-neutral-300 underline hover:text-white"
                 >Ver opções no TMDB</a>
+                <a
+                  v-else-if="d.linkImdb"
+                  :href="d.linkImdb"
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-2 inline-block text-neutral-300 underline hover:text-white"
+                >Ver no IMDb</a>
               </div>
             </div>
           </div>

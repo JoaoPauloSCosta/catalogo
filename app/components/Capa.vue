@@ -15,7 +15,7 @@ const aberto = useTituloAberto()
     <img v-if="titulo.poster" :src="titulo.poster" alt="" loading="lazy" class="size-full object-cover">
     <span v-else class="flex size-full items-center justify-center p-2 text-center text-sm text-neutral-300">{{ titulo.nome }}</span>
 
-    <span class="absolute bottom-1 right-1 flex items-center gap-1">
+    <span v-if="titulo.provedores.length" class="absolute bottom-1 right-1 flex items-center gap-1">
       <img
         v-for="p in titulo.provedores.slice(0, 3)"
         :key="p.id"
@@ -25,6 +25,13 @@ const aberto = useTituloAberto()
         class="size-6 rounded shadow"
       >
       <span v-if="titulo.provedores.length > 3" class="rounded bg-black/80 px-1 text-xs">+{{ titulo.provedores.length - 3 }}</span>
+    </span>
+    <span
+      v-else-if="titulo.origem === 'imdb'"
+      title="Catálogo IMDb"
+      class="absolute bottom-1 right-1 rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold leading-none text-neutral-950 shadow"
+    >
+      IMDb
     </span>
   </button>
 </template>

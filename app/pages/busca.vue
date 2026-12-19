@@ -29,8 +29,8 @@ useHead({ title: () => q.value ? `${q.value} – Catálogo` : 'Catálogo' })
     </template>
 
     <div v-else class="mx-auto max-w-md pt-16 text-center">
-      <h1 class="text-lg">Nada encontrado para “{{ q }}” nos streamings do Brasil.</h1>
-      <p class="mt-2 text-sm text-neutral-400">Confira a grafia ou tente outro título. Só aparecem filmes e séries disponíveis por assinatura.</p>
+      <h1 class="text-lg">Nada encontrado para “{{ q }}”.</h1>
+      <p class="mt-2 text-sm text-neutral-400">Confira a grafia ou tente outro título.</p>
     </div>
   </div>
 </template>
